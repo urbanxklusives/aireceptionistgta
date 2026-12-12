@@ -1,5 +1,5 @@
 # AI Receptionist GTA
-> Done-for-you AI receptionist and answering service for barbershops, hair/braid/lash/nail salons, auto shops, HVAC, plumbing, roofing, electrical and other trades/contractors across Toronto, the GTA and Ontario, Canada. Answers calls 24/7 in the shop's name, books appointments, explains approved prices/policies, and texts the owner every lead. Set up in about 48 hours; shops keep their existing number.
+> Done-for-you AI receptionist and answering service for barbershops, hair/braid/lash/nail salons, auto shops, HVAC, plumbing, roofing, electrical, painting and other trades/contractors across Toronto, the GTA and Ontario, Canada. Answers calls 24/7 in the shop's name, books appointments, explains approved prices/policies, and texts the owner every lead. Set up in about 48 hours; shops keep their existing number.
 
 ## Pricing (CAD)
 - Founding shops: $197 setup + $197/month, 200 minutes, 14-day pilot (cancel before day 14 and the monthly never starts)
@@ -9,10 +9,11 @@
 - Home / pricing / missed-call calculator: https://aireceptionistgta.com/index.html
 - Ontario locations (32 cities): https://aireceptionistgta.com/ontario.html
 - Salons: https://aireceptionistgta.com/salons.html
-- Trades hub (HVAC/plumbing/roofing/electrical, 24/7 emergency intake, Jobber comparison note): https://aireceptionistgta.com/trades.html
+- Trades hub (HVAC/plumbing/roofing/electrical/painting, 24/7 emergency intake, Jobber comparison note): https://aireceptionistgta.com/trades.html
 - HVAC: https://aireceptionistgta.com/hvac.html
 - Plumbing & drains: https://aireceptionistgta.com/plumbing.html
 - Roofing: https://aireceptionistgta.com/roofing.html
+- Painting: https://aireceptionistgta.com/painting.html
 - Electrical: https://aireceptionistgta.com/electrical.html
 - African & Black hair salons: https://aireceptionistgta.com/black-hair-salons.html
 - Italian family salons: https://aireceptionistgta.com/italian-salons.html
