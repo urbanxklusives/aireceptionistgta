@@ -25,4 +25,8 @@ document.getElementById('planName').textContent=f?'Founding 5 GTA shops':'Regula
 var fbtns=document.querySelectorAll('.filters button');
 fbtns.forEach(function(b){b.addEventListener('click',function(){fbtns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
 var cat=b.dataset.cat;document.querySelectorAll('[data-cat-card]').forEach(function(card){card.style.display=(cat==='all'||card.dataset.catCard===cat)?'':'none'})})});
+var sb=document.createElement('div');sb.className='stickybar';
+var inBlog=location.pathname.indexOf('/blog/')>-1;var pre=inBlog?'../':'';
+sb.innerHTML='<a href="'+pre+'contact.html">📞 Book demo</a><a class="alt" href="mailto:hello@aireceptionistgta.com?subject=Demo%20request">✉️ Email us</a>';
+document.body.appendChild(sb);
 })();
