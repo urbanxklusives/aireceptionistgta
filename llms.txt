@@ -37,3 +37,12 @@ Greetings can be configured in English plus client languages; the underlying voi
 
 - Why $197 pays for itself (ROI by trade, 14-day pilot, comparison): https://aireceptionistgta.com/value.html
 - Services (included/not included, pilot terms): https://aireceptionistgta.com/services.html
+
+
+## New corners (Dec 11, 2026)
+- Book a free demo: https://aireceptionistgta.com/demo.html
+- Clear pricing: https://aireceptionistgta.com/pricing.html
+- Honest comparison: https://aireceptionistgta.com/compare.html
+- Resources + email updates: https://aireceptionistgta.com/resources.html
+- Site search: https://aireceptionistgta.com/search.html
+- RSS: https://aireceptionistgta.com/feed.xml
