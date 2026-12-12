@@ -59,3 +59,11 @@ dialog{border:0;border-radius:26px;padding:36px;max-width:min(560px,92vw);font-s
 .heroimg{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:22px}
 
 .toolinput{width:100%;font:inherit;font-size:1.1rem;padding:16px 18px;border:3px solid #bfe8d4;border-radius:16px;margin:6px 0 14px;background:#fff;color:#111418;min-height:60px}textarea.toolinput{line-height:1.6}
+.locdrop{position:relative;display:inline-block}
+.locdrop summary{cursor:pointer;font-weight:700;padding:.4rem .2rem;list-style:none}
+.locdrop summary::-webkit-details-marker{display:none}
+.locdrop summary::after{content:" ▾"}
+.locmenu{position:absolute;right:0;top:100%;background:#fff;color:#111418;border:2px solid #0aa873;border-radius:14px;padding:.6rem;min-width:240px;max-height:60vh;overflow:auto;z-index:60;box-shadow:0 12px 32px rgba(0,0,0,.25)}
+.locmenu a{display:block;padding:.45rem .6rem;color:#111418;text-decoration:none;border-radius:8px}
+.locmenu a:hover,.locmenu a:focus{background:#f2fbf7}
+@media(max-width:700px){.locmenu{position:static;box-shadow:none;max-height:45vh}}
