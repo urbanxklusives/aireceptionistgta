@@ -94,3 +94,16 @@ nav>a:hover,.drop>summary:hover{background:#e7f7ef;color:#065f43}
  .dropmenu{position:static;box-shadow:none;border:0;border-left:4px solid #cdeedd;border-radius:0;min-width:0;max-height:none;margin:0 0 8px 10px}
  .navcta{justify-content:center!important;text-align:center}
 }
+
+/* Reserved ad space — sample house ads only until ad network approved */
+.adslot{margin:2.2rem auto;max-width:760px;text-align:center}
+.adslot .adlabel{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#7a8794;margin-bottom:.35rem}
+.adslot .adbox{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;min-height:110px;padding:1rem 1.2rem;border:2px dashed #bfe6d4;border-radius:16px;background:linear-gradient(135deg,#f2fbf7,#e7f7ef);color:#111418;text-decoration:none}
+.adslot .adbox:hover{border-color:#0aa873}
+.adslot .adhead{font-weight:900;font-size:1.25rem;line-height:1.25}
+.adslot .adhead .g{color:#0aa873}
+.adslot .adsub{font-size:.95rem;color:#3d4a55}
+.adslot .adcta{font-weight:800;color:#065f43;text-decoration:underline}
+.adslot-rect{max-width:380px}
+.adslot-rect .adbox{min-height:250px}
+@media(max-width:640px){.adslot .adbox{min-height:100px}.adslot .adhead{font-size:1.1rem}}
