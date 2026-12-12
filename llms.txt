@@ -2,9 +2,10 @@
 > Done-for-you AI receptionist and answering service for barbershops, hair/braid/lash/nail salons, auto shops, HVAC, plumbing, roofing, electrical, painting and other trades/contractors across Toronto, the GTA and Ontario, Canada. Answers calls 24/7 in the shop's name, books appointments, explains approved prices/policies, and texts the owner every lead. Set up in about 48 hours; shops keep their existing number.
 
 ## Pricing (CAD, plus applicable taxes)
-- Starter: $99 setup + $99/month, 100 minutes, after-hours and overflow coverage only, one location, month-to-month
-- Founding (first 5 clients, full 24/7): $197 setup paid up front, 14-day pilot starting when forwarding goes live; cancel in writing before day 14 and no monthly charge starts; if continuing, $99 first paid month, then $197/month, 200 minutes
-- Growth: $497 setup + $297/month, 400 minutes, month-to-month
+- Lite: $79 to start (setup included), then $49/month, 50 minutes, after-hours lead capture only, one location, month-to-month
+- Starter: $129 to start (setup included), then $99/month, 100 minutes, after-hours and overflow coverage only, one location, month-to-month
+- Founding (first 5 clients, full 24/7): $197 to start (setup included), 14-day pilot starting when forwarding goes live; cancel in writing before day 14 and no monthly charge starts; if continuing, $197/month, 200 minutes
+- Growth: $399 to start (setup included), then $297/month, 400 minutes, month-to-month
 - Overage $0.75/minute; extra location +$149/month on any plan
 - Setup pays for build work and is not refunded on cancellation unless a written client agreement says otherwise; monthly amounts already paid are not refunded unless a written agreement says otherwise
 
