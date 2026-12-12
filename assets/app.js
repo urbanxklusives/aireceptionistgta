@@ -29,4 +29,7 @@ var sb=document.createElement('div');sb.className='stickybar';
 var inBlog=location.pathname.indexOf('/blog/')>-1;var pre=inBlog?'../':'';
 sb.innerHTML='<a href="'+pre+'contact.html">📞 Book demo</a><a class="alt" href="mailto:hello@aireceptionistgta.com?subject=Demo%20request">✉️ Email us</a>';
 document.body.appendChild(sb);
+
+// YouTube click-to-play facade (privacy-enhanced, loads only on tap)
+document.querySelectorAll('.yt').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';f.title=b.dataset.title||'Video demo';f.allow='accelerometer; autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;b.innerHTML='';b.appendChild(f)})});
 })();
