@@ -68,3 +68,29 @@ form.onsubmit=function(e){e.preventDefault();var f=new FormData(form);
  say('Thanks '+f.get('name')+' — request captured. Your email app will open so you can send it; the shop confirms from there.');
  location.href='mailto:hello@aireceptionistgta.com?subject=Sample%20booking%20request&body='+body;};
 })();
+// --- Plugin layer: analytics-ready, WhatsApp-ready, shortcuts (no external bloat) ---
+(function(){
+window.AIR_PLUGINS=window.AIR_PLUGINS||{whatsappNumber:'',demoPhone:'',ga4Id:''}; // Trav fills when ready
+window.dataLayer=window.dataLayer||[];
+function track(ev,label){window.dataLayer.push({event:ev,label:label||'',page:location.pathname});}
+document.querySelectorAll('a[href^="mailto:"],a[href^="tel:"],[data-demo],#airBtn').forEach(function(a){
+ a.setAttribute('data-analytics','cta');a.addEventListener('click',function(){track('cta_click',(a.textContent||'').trim().slice(0,60))});});
+// WhatsApp / call actions inside receptionist widget head
+var head=document.querySelector('.airHead');
+if(head){var row=document.createElement('div');row.style.marginTop='.6rem';row.style.display='flex';row.style.gap='.5rem';row.style.flexWrap='wrap';
+ var wa=document.createElement('a');wa.textContent=window.AIR_PLUGINS.whatsappNumber?'WhatsApp us':'WhatsApp — coming soon, email now';
+ wa.href=window.AIR_PLUGINS.whatsappNumber?('https://wa.me/'+window.AIR_PLUGINS.whatsappNumber):'mailto:hello@aireceptionistgta.com?subject=WhatsApp%20coaching';
+ wa.style.cssText='background:#25d366;color:#06281a;padding:.45rem .8rem;border-radius:999px;font-weight:700;text-decoration:none';
+ var call=document.createElement('a');call.textContent=window.AIR_PLUGINS.demoPhone?'Call the demo line':'Demo call line — coming soon';
+ call.href=window.AIR_PLUGINS.demoPhone?('tel:'+window.AIR_PLUGINS.demoPhone):'demo.html';
+ call.style.cssText='background:#fff;color:#111418;padding:.45rem .8rem;border-radius:999px;font-weight:700;text-decoration:none';
+ row.appendChild(wa);row.appendChild(call);head.appendChild(row);}
+// FAQ: native details + open-one-at-a-time
+var faqs=document.querySelectorAll('details');
+faqs.forEach(function(d){d.addEventListener('toggle',function(){if(d.open){track('faq_open',(d.querySelector('summary')||{}).textContent||'');
+ faqs.forEach(function(o){if(o!==d)o.open=false})}})});
+// Search shortcut: press / anywhere
+document.addEventListener('keydown',function(e){if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
+ var pre=location.pathname.indexOf('/blog/')>-1||location.pathname.indexOf('/locations/')>-1?'../':'';
+ location.href=pre+'search.html';}});
+})();
