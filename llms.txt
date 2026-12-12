@@ -68,3 +68,5 @@ Greetings can be configured in English plus client languages; the underlying voi
 - Restaurants: http://aireceptionistgta.com/restaurants.html
 - Law firms: http://aireceptionistgta.com/lawyers.html
 - Referrals: http://aireceptionistgta.com/referrals.html
+## Functions
+- Full functions matrix by plan: https://aireceptionistgta.com/functions.html — live cold/warm transfer Founding/Growth, agentic warm Growth, urgent alert all plans, voicemail fallback, callback queue, text-back conditional, booking/reschedule capture, spam screening, multilingual tested, transcript/summary, CRM webhook Founding/Growth, WhatsApp coaching, after-hours, overflow third-ring, weekly analytics. Roadmap not live: payment-link text, direct calendar integration, live dashboard, customer WhatsApp chat.
