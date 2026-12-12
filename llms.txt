@@ -51,3 +51,6 @@ Greetings can be configured in English plus client languages; the underlying voi
 - Site search: https://aireceptionistgta.com/search.html
 - RSS: https://aireceptionistgta.com/feed.xml
 - Free consultation + missed-call audit ($0, no obligation): https://aireceptionistgta.com/free-consultation.html
+
+- Spam filtering included on every plan: robocalls/telemarketers screened, real customers booked. Framing: an intern that learns your shop, trained on approved info, improves with owner corrections; front-desk help without payroll.
+- Blog: https://aireceptionistgta.com/blog/spam-calls-stopped-ai-receptionist-gta.html
