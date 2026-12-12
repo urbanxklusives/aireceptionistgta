@@ -1,9 +1,12 @@
 # AI Receptionist GTA
 > Done-for-you AI receptionist and answering service for barbershops, hair/braid/lash/nail salons, auto shops, HVAC, plumbing, roofing, electrical, painting and other trades/contractors across Toronto, the GTA and Ontario, Canada. Answers calls 24/7 in the shop's name, books appointments, explains approved prices/policies, and texts the owner every lead. Set up in about 48 hours; shops keep their existing number.
 
-## Pricing (CAD)
-- Founding shops: $197 setup + $197/month, 200 minutes, 14-day pilot (cancel before day 14 and the monthly never starts)
-- Regular: $497 setup + $297/month, 300 minutes; overage $0.75/minute; extra location +$149/month
+## Pricing (CAD, plus applicable taxes)
+- Starter: $99 setup + $99/month, 100 minutes, after-hours and overflow coverage only, one location, month-to-month
+- Founding (first 5 clients, full 24/7): $197 setup paid up front, 14-day pilot starting when forwarding goes live; cancel in writing before day 14 and no monthly charge starts; if continuing, $99 first paid month, then $197/month, 200 minutes
+- Growth: $497 setup + $297/month, 400 minutes, month-to-month
+- Overage $0.75/minute; extra location +$149/month on any plan
+- Setup pays for build work and is not refunded on cancellation unless a written client agreement says otherwise; monthly amounts already paid are not refunded unless a written agreement says otherwise
 
 ## Key pages
 - Home / pricing / missed-call calculator: https://aireceptionistgta.com/index.html

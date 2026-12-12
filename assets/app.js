@@ -13,14 +13,14 @@ var calls=document.getElementById('calcCalls'),ticket=document.getElementById('c
 function calc(){if(!calls)return;var c=+calls.value,t=+ticket.value,m=+miss.value;
 document.getElementById('outCalls').textContent=c;document.getElementById('outTicket').textContent=money(t);document.getElementById('outMiss').textContent=m+'%';
 var lost=c*26*(m/100)*t;document.getElementById('calcLost').textContent=money(lost);
-document.getElementById('calcNote').textContent='That is about '+money(lost*12)+' a year walking to the next shop — against $197/month to answer every call.'}
+document.getElementById('calcNote').textContent='That is about '+money(lost*12)+' a year walking to the next shop — against plans from $99/month to answer after-hours calls, or $197/month for full Founding coverage.'}
 [calls,ticket,miss].forEach(function(el){if(el)el.addEventListener('input',calc)});calc();
 // pricing toggle
 var btns=document.querySelectorAll('.toggle button');
 btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
-var f=b.dataset.plan==='founding';document.getElementById('amt').innerHTML=f?'$197<span>/month</span>':'$297<span>/month</span>';
-document.getElementById('planLine').textContent=f?'$197 setup · 200 minutes included · 14-day pilot — cancel before day 14 and the monthly never starts.':'$497 setup · 300 minutes included · 14-day pilot.';
-document.getElementById('planName').textContent=f?'Founding 5 GTA shops':'Regular pricing'})});
+var f=b.dataset.plan==='founding';document.getElementById('amt').innerHTML=f?'$99<span> first paid month</span>':'$297<span>/month</span>';
+document.getElementById('planLine').textContent=f?'$197 setup paid up front · 200 minutes · 14-day pilot — cancel in writing before day 14 and no monthly charge starts. Then $197/month. Starter after-hours is $99 setup + $99/month.':'$497 setup · 400 minutes included · month to month. Extra location +$149/month.';
+document.getElementById('planName').textContent=f?'Founding 5 GTA shops':'Growth pricing'})});
 // blog filter
 var fbtns=document.querySelectorAll('.filters button');
 fbtns.forEach(function(b){b.addEventListener('click',function(){fbtns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
