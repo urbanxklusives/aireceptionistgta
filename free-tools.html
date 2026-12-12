@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free AI Voice Demo, Greeting & Script Generator for Shops | AI Receptionist GTA</title><meta name="description" content="Hear your shop greeting in an AI voice, generate FAQs and a call script — free in your browser, no signup. Then get it answering your real phone 24/7.">
+<link rel="canonical" href="https://aireceptionistgta.com/free-tools.html"><link rel="icon" href="assets/favicon-64.png">
+<meta property="og:title" content="Free AI Voice Demo, Greeting & Script Generator for Shops | AI Receptionist GTA"><meta property="og:description" content="Hear your shop greeting in an AI voice, generate FAQs and a call script — free in your browser, no signup. Then get it answering your real phone 24/7.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://aireceptionistgta.com/free-tools.html">
+<meta property="og:image" content="https://aireceptionistgta.com/assets/logo-ai-receptionist-gta.jpg">
+<meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI Receptionist GTA Free Voice & Greeting Tools", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}}</script><link rel="stylesheet" href="assets/style.css"></head><body><div class="wrap">
+<header><a class="brand" href="index.html"><img src="assets/logo-icon-512.png" alt="AI Receptionist GTA logo">AI RECEPTIONIST <span>GTA</span></a>
+<nav><a href="index.html#how">How it works</a><a href="index.html#pricing">Pricing</a><a href="salons.html">Salons</a><a href="after-hours.html">After hours</a><a href="free-tools.html">Free tools</a><a href="blog/index.html">Blog</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav></header><section><h1>Free tools: <span class="g">hear your shop answered</span></h1>
+<p class="sub">Type your shop's greeting, pick a voice, press play. Free, in your browser — no signup, no API key. This is a taste; the real receptionist answers live calls, books, and texts you every lead.</p></section>
+<section><div class="calc"><h2>🎙️ AI voice greeting demo</h2>
+<label for="shopName">Your shop name</label><input class="toolinput" id="shopName" value="King Street Cuts" maxlength="60">
+<label for="shopType">Shop type</label><select class="toolinput" id="shopType"><option>Barbershop</option><option>Hair salon</option><option>Braid / lash studio</option><option>Auto shop</option><option>Contractor</option><option>Other local business</option></select>
+<label for="shopHours">Hours (optional)</label><input class="toolinput" id="shopHours" placeholder="e.g. Tuesday to Saturday, 10 to 7" maxlength="80">
+<label for="shopService">Main service (optional)</label><input class="toolinput" id="shopService" placeholder="e.g. a fade, braids, an oil change" maxlength="60">
+<label for="greetOut">Your greeting script</label><textarea class="toolinput" id="greetOut" rows="4"></textarea>
+<label for="voicePick">Voice</label><select class="toolinput" id="voicePick"></select>
+<label for="rate">Speed</label><input type="range" id="rate" min="0.7" max="1.3" step="0.05" value="1">
+<label for="pitch">Pitch</label><input type="range" id="pitch" min="0.7" max="1.3" step="0.05" value="1">
+<p><button class="cta" id="speakBtn" type="button">▶ Hear it</button><button class="cta2" id="stopBtn" type="button">Stop</button><button class="cta2" id="copyGreet" type="button">Copy script</button></p>
+<p class="note" id="ttsNote">Voices come from your device/browser, so they vary by phone and computer. The live service uses premium natural voices — <a href="index.html#videos">hear vendor demos</a> or <a href="contact.html">book your 60-second demo</a>.</p></div></section>
+<section><div class="calc"><h2>🧾 Shop FAQ generator</h2><p>Generate ready-to-paste answers for your Google profile, website or receptionist script, using the shop details above.</p>
+<p><button class="cta" id="faqBtn" type="button">Generate my FAQs</button></p><textarea class="toolinput" id="faqOut" rows="12" placeholder="Your FAQs will appear here…"></textarea></div></section>
+<section><div class="calc"><h2>📞 Call script builder</h2><p>The full flow your receptionist follows: greeting, booking, prices, after-hours, urgent callers, close.</p>
+<p><button class="cta" id="scriptBtn" type="button">Build my call script</button></p><textarea class="toolinput" id="scriptOut" rows="12" placeholder="Your call script will appear here…"></textarea>
+<p><a class="cta2" href="index.html#calculator">Missed-call cost calculator →</a><a class="cta" href="contact.html" data-demo>Get this answering your real phone</a></p></div></section>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+function greeting(){var n=$('shopName').value.trim()||'King Street Cuts',t=$('shopType').value,h=$('shopHours').value.trim(),s=$('shopService').value.trim();
+var g='Thanks for calling '+n+'. '+(h?'We are open '+h+'. ':'')+'I can help you book '+(s?s:'an appointment')+', answer questions about our services, or take a message for the team. What can I do for you today?';
+$('greetOut').value=g;return g}
+['shopName','shopType','shopHours','shopService'].forEach(function(id){$(id).addEventListener('input',greeting)});greeting();
+function voices(){var vs=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.indexOf('en')===0});var sel=$('voicePick');sel.innerHTML='';
+(vs.length?vs:speechSynthesis.getVoices()).forEach(function(v,i){var o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';sel.appendChild(o)});
+if(!sel.options.length)sel.innerHTML='<option>Default voice</option>'}
+if('speechSynthesis' in window){voices();speechSynthesis.onvoiceschanged=voices}else{$('ttsNote').textContent='Your browser does not support speech playback — try Chrome, Edge or Safari.'}
+$('speakBtn').onclick=function(){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();
+var u=new SpeechSynthesisUtterance($('greetOut').value);u.rate=+$('rate').value;u.pitch=+$('pitch').value;
+var v=speechSynthesis.getVoices().filter(function(x){return x.name===$('voicePick').value})[0];if(v)u.voice=v;speechSynthesis.speak(u)};
+$('stopBtn').onclick=function(){if('speechSynthesis' in window)speechSynthesis.cancel()};
+$('copyGreet').onclick=function(){$('greetOut').select();navigator.clipboard&&navigator.clipboard.writeText($('greetOut').value);this.textContent='Copied ✓'};
+$('faqBtn').onclick=function(){var n=$('shopName').value.trim()||'your shop',s=$('shopService').value.trim()||'appointments',h=$('shopHours').value.trim()||'our posted hours';
+$('faqOut').value=['Q: What are your hours?\nA: '+n+' is open '+h+'. Outside those hours our AI receptionist still answers and can book you in.',
+'Q: How do I book?\nA: Call us any time — day or night — and we will book '+s+' and text you a confirmation summary.',
+'Q: Do you take walk-ins?\nA: Call ahead and we will tell you the current wait, or book you the next open chair.',
+'Q: What is your deposit / cancellation policy?\nA: We explain it clearly on the booking call before your appointment is confirmed.',
+'Q: Where are you located?\nA: Ask on the call and we will give you the address and nearest intersection.'].join('\n\n')};
+$('scriptBtn').onclick=function(){var n=$('shopName').value.trim()||'your shop';
+$('scriptOut').value=['1) GREETING: '+$('greetOut').value,
+'2) BOOKING: "What service are you looking for, and what day works best?" Capture service, preferred time, name, mobile number.',
+'3) PRICE QUESTIONS: Quote only from '+n+'\'s approved price list. Never invent a price — offer a callback instead.',
+'4) AFTER HOURS: "We are closed right now, but I can book you for our next opening and text the team your details."',
+'5) URGENT / UPSET CALLER: Flag immediately, transfer or text the owner with name, number and issue.',
+'6) CLOSE: "You are booked. We will text your confirmation. Thanks for calling '+n+'." Owner summary texted after every call.'].join('\n\n')};
+})();
+</script><footer><p><strong>AI Receptionist GTA</strong> · Serving Toronto &amp; the Greater Toronto Area · Never miss a customer call again.</p>
+<p><a href="about.html">About</a><a href="contact.html">Contact</a><a href="salons.html">Salons</a><a href="after-hours.html">After hours</a><a href="free-tools.html">Free tools</a><a href="blog/index.html">Blog</a><a href="faq.html">FAQ</a><a href="tools.html">Recommended tools</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="affiliate-disclosure.html">Affiliate disclosure</a></p>
+<p>© 2026 AI Receptionist GTA. Prices in CAD unless stated otherwise.</p></footer></div><dialog id="demoModal" aria-labelledby="demoTitle"><h2 id="demoTitle">Hear the 60-second demo</h2>
+<p>Tell us your shop type and best number, and we will call you with a live demo in your shop's style. If it doesn't impress you, you owe nothing.</p>
+<p><a class="cta" href="mailto:hello@aireceptionistgta.com?subject=60-second%20demo%20request">Email hello@aireceptionistgta.com</a></p>
+<p><button class="cta2" id="demoClose" type="button">Close</button></p></dialog>
+<button id="toTop" type="button" aria-label="Back to top">↑</button><script src="assets/app.js" defer></script></body></html>
