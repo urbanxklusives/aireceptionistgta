@@ -107,3 +107,24 @@ nav>a:hover,.drop>summary:hover{background:#e7f7ef;color:#065f43}
 .adslot-rect{max-width:380px}
 .adslot-rect .adbox{min-height:250px}
 @media(max-width:640px){.adslot .adbox{min-height:100px}.adslot .adhead{font-size:1.1rem}}
+.ic{width:1.05em;height:1.05em;vertical-align:-.18em;color:#0aa873;flex:none}
+.ic-part{color:#b7791f;font-weight:700}
+.short{max-width:62ch}.shortbox,.fees{background:#f2fbf7;border:1px solid #cdeadd;border-radius:16px;padding:1.2rem 1.4rem;margin:1.4rem auto;max-width:980px}
+.ticks{list-style:none;padding:0;margin:.6rem 0}.ticks li{padding:.35rem 0 .35rem 1.6rem;position:relative}
+.ticks li:before{content:"";position:absolute;left:0;top:.55em;width:.9em;height:.5em;border-left:3px solid #0aa873;border-bottom:3px solid #0aa873;transform:rotate(-45deg)}
+.tablewrap{overflow-x:auto}.fees table{width:100%;border-collapse:collapse;background:#fff}
+.fees th,.fees td{padding:.65rem .7rem;border-bottom:1px solid #e3efe9;text-align:left;white-space:nowrap}
+.fees th{background:#111418;color:#fff}
+/* AI receptionist widget */
+#airBtn{position:fixed;right:16px;bottom:76px;z-index:999;background:#0aa873;color:#fff;border:0;border-radius:999px;padding:.85rem 1.15rem;font:700 1rem system-ui;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer}
+#airPanel{position:fixed;right:16px;bottom:140px;z-index:1000;width:min(380px,calc(100vw - 32px));max-height:70vh;display:none;flex-direction:column;background:#fff;color:#111418;border:1px solid #d8e6de;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.3);overflow:hidden;font-family:system-ui}
+#airPanel.open{display:flex}
+.airHead{background:#111418;color:#fff;padding:.9rem 1rem}.airHead b{color:#2fd598}.airHead small{display:block;opacity:.85}
+#airLog{padding:1rem;overflow-y:auto;display:flex;flex-direction:column;gap:.55rem}
+.airMsg{padding:.6rem .8rem;border-radius:14px;max-width:88%;line-height:1.35}.airBot{background:#f2fbf7;align-self:flex-start}.airMe{background:#0aa873;color:#fff;align-self:flex-end}
+.airChips{display:flex;flex-wrap:wrap;gap:.4rem;padding:0 1rem .6rem}.airChips button{border:1px solid #0aa873;background:#fff;color:#067a54;border-radius:999px;padding:.4rem .7rem;cursor:pointer;font-weight:600}
+.airRow{display:flex;gap:.5rem;padding:.7rem;border-top:1px solid #e3efe9}.airRow input{flex:1;padding:.65rem;border:1px solid #c9d8d0;border-radius:10px;font-size:1rem}
+.airRow button{background:#0aa873;color:#fff;border:0;border-radius:10px;padding:.65rem 1rem;font-weight:700;cursor:pointer}
+.airForm{display:none;flex-direction:column;gap:.5rem;padding:0 1rem 1rem}.airForm.open{display:flex}
+.airForm input,.airForm select{padding:.65rem;border:1px solid #c9d8d0;border-radius:10px;font-size:1rem}
+.airForm button{background:#111418;color:#fff;border:0;border-radius:10px;padding:.75rem;font-weight:700;cursor:pointer}

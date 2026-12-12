@@ -27,9 +27,44 @@ fbtns.forEach(function(b){b.addEventListener('click',function(){fbtns.forEach(fu
 var cat=b.dataset.cat;document.querySelectorAll('[data-cat-card]').forEach(function(card){card.style.display=(cat==='all'||card.dataset.catCard===cat)?'':'none'})})});
 var sb=document.createElement('div');sb.className='stickybar';
 var inBlog=location.pathname.indexOf('/blog/')>-1;var pre=inBlog?'../':'';
-sb.innerHTML='<a href="'+pre+'contact.html">📞 Book demo</a><a class="alt" href="mailto:hello@aireceptionistgta.com?subject=Demo%20request">✉️ Email us</a>';
+sb.innerHTML='<a href="'+pre+'contact.html">Book demo</a><a class="alt" href="mailto:hello@aireceptionistgta.com?subject=Demo%20request">Email us</a>';
 document.body.appendChild(sb);
 
 // YouTube click-to-play facade (privacy-enhanced, loads only on tap)
 document.querySelectorAll('.yt').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';f.title=b.dataset.title||'Video demo';f.allow='accelerometer; autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;b.innerHTML='';b.appendChild(f)})});
+})();
+// --- Working sample AI receptionist widget (King Street Cuts demo) ---
+(function(){
+var btn=document.createElement('button');btn.id='airBtn';btn.textContent='Talk to our AI receptionist';
+btn.setAttribute('aria-label','Open sample AI receptionist chat');document.body.appendChild(btn);
+var p=document.createElement('div');p.id='airPanel';p.setAttribute('role','dialog');p.setAttribute('aria-label','Sample AI receptionist');
+p.innerHTML='<div class="airHead"><b>AI Receptionist GTA</b> — live sample<small>Demo shop: King Street Cuts. Sample only — your shop gets its own script, prices and hours.</small></div>'
++'<div id="airLog" aria-live="polite"></div>'
++'<div class="airChips"><button data-q="book">Book a cut</button><button data-q="price">Prices</button><button data-q="hours">Hours</button><button data-q="spam">I am selling SEO</button><button data-q="urgent">Urgent</button><button data-q="cost">What does it cost?</button></div>'
++'<form class="airForm" id="airForm"><input name="name" required placeholder="Your name"><input name="phone" required placeholder="Callback number"><select name="service"><option>Haircut</option><option>Beard trim</option><option>Cut + beard</option><option>Other</option></select><input name="when" required placeholder="Preferred day and time"><button type="submit">Send booking request</button><small>Opens your email to hello@aireceptionistgta.com — nothing sends until you press send.</small></form>'
++'<div class="airRow"><input id="airIn" placeholder="Type like a caller..." aria-label="Message"><button id="airSend">Send</button></div>';
+document.body.appendChild(p);
+var log=p.querySelector('#airLog'),form=p.querySelector('#airForm'),greeted=false,speakOn=false;
+function say(t,me){var d=document.createElement('div');d.className='airMsg '+(me?'airMe':'airBot');d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;
+ if(!me&&speakOn&&window.speechSynthesis){var u=new SpeechSynthesisUtterance(t);u.lang='en-CA';speechSynthesis.cancel();speechSynthesis.speak(u)}}
+function reply(q){q=q.toLowerCase();
+ if(/seo|marketing|sell|telemarket|loan|duct/.test(q))return 'Thanks — we do not take sales calls on this line. I will screen this out so real customers get through. Goodbye.';
+ if(/urgent|emergency|asap|today/.test(q))return 'I hear you — that sounds urgent. On a live Founding or Growth plan I would transfer you straight to the owner now. In this sample, leave your number in the booking form and it is flagged urgent.';
+ if(/book|appointment|cut|fade|beard/.test(q)){form.classList.add('open');return 'Happy to book you in. Fill the short form below — name, callback number, service, preferred time — and the shop confirms. I never claim a booking the shop has not confirmed.'}
+ if(/price|cost of a|how much is/.test(q)&&!/receptionist|service|plan/.test(q))return 'In this sample I only quote prices the owner approved — a live shop loads its real price list. Want me to capture a booking request instead?';
+ if(/receptionist|plan|monthly|fee/.test(q))return 'Plans: Lite $49/month, Starter $99, Founding $197 full 24/7, Growth $297. Setup is included in the one-time start price. Extra minutes $0.75, extra location +$149/month, plus taxes. No hidden add-ons — full table on the pricing page.';
+ if(/hour|open|close|sunday/.test(q))return 'A live shop loads its real hours and I answer from those only. This sample shop takes booking requests any time — evenings and weekends included.';
+ if(/human|person|real/.test(q))return 'I am an AI assistant for the shop — I say so when asked. Urgent or upset callers get transferred to a human on live plans.';
+ if(/hello|hi|hey/.test(q))return 'Hi, thanks for calling King Street Cuts (sample). I can capture a booking, answer approved questions, or flag something urgent. What do you need?';
+ return 'Got it — I have noted that for the shop. I only answer from owner-approved information, so anything else becomes a message with your callback number. Want to book, or hear plan prices?';}
+function ask(t){say(t,true);setTimeout(function(){say(reply(t))},350)}
+btn.onclick=function(){p.classList.toggle('open');if(p.classList.contains('open')&&!greeted){greeted=true;say('Hi, thanks for calling King Street Cuts — sample demo. I am the AI receptionist. Tap Book a cut, or type like a caller.');}};
+p.querySelectorAll('.airChips button').forEach(function(b){b.onclick=function(){ask(b.textContent)}});
+var inp=p.querySelector('#airIn');
+function send(){if(inp.value.trim()){ask(inp.value.trim());inp.value=''}}
+p.querySelector('#airSend').onclick=send;inp.addEventListener('keydown',function(e){if(e.key==='Enter')send()});
+form.onsubmit=function(e){e.preventDefault();var f=new FormData(form);
+ var body='Sample booking request (King Street Cuts demo)%0D%0AName: '+encodeURIComponent(f.get('name'))+'%0D%0ACallback: '+encodeURIComponent(f.get('phone'))+'%0D%0AService: '+encodeURIComponent(f.get('service'))+'%0D%0APreferred: '+encodeURIComponent(f.get('when'));
+ say('Thanks '+f.get('name')+' — request captured. Your email app will open so you can send it; the shop confirms from there.');
+ location.href='mailto:hello@aireceptionistgta.com?subject=Sample%20booking%20request&body='+body;};
 })();
