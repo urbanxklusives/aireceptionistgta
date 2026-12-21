@@ -1,5 +1,8 @@
 
 (function(){
+// Desktop nav lives inside <details class=navwrap>; a closed details hides it, so keep it open >=981px (Dec 20 viewport fix).
+var navwrap=document.querySelector('.navwrap');
+if(navwrap){var mq=matchMedia('(min-width:981px)');var syncNav=function(){navwrap.open=mq.matches};syncNav();if(mq.addEventListener)mq.addEventListener('change',syncNav);}
 var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12}):null;
 document.querySelectorAll('section,.card,.calc').forEach(function(el){el.classList.add('reveal');if(io)io.observe(el);else el.classList.add('in')});
 var top=document.getElementById('toTop');
@@ -25,10 +28,7 @@ document.getElementById('planName').textContent=f?'Founding 5 GTA shops':'Growth
 var fbtns=document.querySelectorAll('.filters button');
 fbtns.forEach(function(b){b.addEventListener('click',function(){fbtns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
 var cat=b.dataset.cat;document.querySelectorAll('[data-cat-card]').forEach(function(card){card.style.display=(cat==='all'||card.dataset.catCard===cat)?'':'none'})})});
-var sb=document.createElement('div');sb.className='stickybar';
-var inBlog=location.pathname.indexOf('/blog/')>-1;var pre=inBlog?'../':'';
-sb.innerHTML='<a href="'+pre+'contact.html">Book demo</a><a class="alt" href="mailto:hello@aireceptionistgta.com?subject=Demo%20request">Email us</a>';
-document.body.appendChild(sb);
+// Sticky Book demo / Email bar is in the page HTML; do not append a duplicate (Dec 20 viewport fix).
 
 // YouTube click-to-play facade (privacy-enhanced, loads only on tap)
 document.querySelectorAll('.yt').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';f.title=b.dataset.title||'Video demo';f.allow='accelerometer; autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;b.innerHTML='';b.appendChild(f)})});
@@ -96,7 +96,7 @@ if(head){var row=document.createElement('div');row.style.marginTop='.6rem';row.s
  call.style.cssText='background:#fff;color:#111418;padding:.45rem .8rem;border-radius:999px;font-weight:700;text-decoration:none';
  row.appendChild(wa);row.appendChild(call);head.appendChild(row);}
 // FAQ: native details + open-one-at-a-time
-var faqs=document.querySelectorAll('details');
+var faqs=document.querySelectorAll('details:not(.navwrap):not(.drop):not(.locdrop)');
 faqs.forEach(function(d){d.addEventListener('toggle',function(){if(d.open){track('faq_open',(d.querySelector('summary')||{}).textContent||'');
  faqs.forEach(function(o){if(o!==d)o.open=false})}})});
 // Search shortcut: press / anywhere
